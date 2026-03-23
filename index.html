@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎯 射的ゲーム - お祭り屋台</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- タイトル画面 -->
+  <div id="title-screen" class="screen active">
+    <div class="title-container">
+      <div class="lanterns">
+        <span class="lantern">🏮</span>
+        <span class="lantern">🏮</span>
+        <span class="lantern">🏮</span>
+        <span class="lantern">🏮</span>
+        <span class="lantern">🏮</span>
+      </div>
+      <h1 class="game-title">
+        <span class="title-kanji">射的</span>
+        <span class="title-sub">お祭り屋台</span>
+      </h1>
+      <div class="title-decoration">✦ ✦ ✦</div>
+      <div class="how-to-play">
+        <h3>🎮 遊び方</h3>
+        <p>棚に並んだ景品をクリックして撃とう！</p>
+        <p>小さい景品ほど高得点！</p>
+        <p>全部で <strong>10発</strong> 撃てるよ</p>
+      </div>
+      <div class="score-table">
+        <h3>🏆 得点表</h3>
+        <table>
+          <tr><td>🎎 お人形（大）</td><td>10点</td></tr>
+          <tr><td>🧸 ぬいぐるみ（中）</td><td>20点</td></tr>
+          <tr><td>🎁 プレゼント箱（小）</td><td>30点</td></tr>
+          <tr><td>⭐ 星（極小）</td><td>50点</td></tr>
+        </table>
+      </div>
+      <button id="start-btn" class="btn-primary">
+        🎯 ゲームスタート！
+      </button>
+    </div>
+  </div>
+
+  <!-- ゲーム画面 -->
+  <div id="game-screen" class="screen">
+    <div class="game-hud">
+      <div class="hud-item">
+        <span class="hud-label">スコア</span>
+        <span id="score-display" class="hud-value">0</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">残り弾数</span>
+        <span id="bullets-display" class="hud-value">10</span>
+      </div>
+    </div>
+    <canvas id="game-canvas"></canvas>
+    <div id="score-popup" class="score-popup hidden"></div>
+  </div>
+
+  <!-- 結果画面 -->
+  <div id="result-screen" class="screen">
+    <div class="result-container">
+      <div class="lanterns">
+        <span class="lantern">🏮</span>
+        <span class="lantern">🏮</span>
+        <span class="lantern">🏮</span>
+        <span class="lantern">🏮</span>
+        <span class="lantern">🏮</span>
+      </div>
+      <h2 class="result-title">ゲーム終了！</h2>
+      <div class="result-score-box">
+        <div class="result-label">最終スコア</div>
+        <div id="final-score" class="result-score">0</div>
+        <div class="result-label">点</div>
+      </div>
+      <div id="result-comment" class="result-comment"></div>
+      <div id="result-emoji" class="result-emoji"></div>
+      <div id="confetti-container"></div>
+      <button id="retry-btn" class="btn-primary">
+        🔄 もう一度遊ぶ
+      </button>
+      <button id="title-btn" class="btn-secondary">
+        🏠 タイトルへ
+      </button>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
